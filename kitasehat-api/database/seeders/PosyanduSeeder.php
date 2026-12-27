@@ -11,13 +11,13 @@ class PosyanduSeeder extends Seeder
     {
         Posyandu::firstOrCreate(
             ['nama' => 'Posyandu Br. Badung Lukluk'],
-            ['desa' => 'Badung Lukluk', 'alamat' => null]
+            ['desa' => 'Desa Adat Lukluk', 'alamat' => null]
         );
 
         // Posyandu kedua untuk menguji pembatasan akses antar-posyandu
         Posyandu::firstOrCreate(
-            ['nama' => 'Posyandu Br. Contoh'],
-            ['desa' => 'Desa Contoh', 'alamat' => null]
+            ['nama' => 'Posyandu Br. Tengah Lukluk'],
+            ['desa' => 'Desa Adat Lukluk', 'alamat' => null]
         );
     }
 }
