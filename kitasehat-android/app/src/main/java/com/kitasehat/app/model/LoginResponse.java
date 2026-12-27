@@ -10,7 +10,9 @@ public class LoginResponse {
     public User getUser() { return user; }
 
     public static class User {
+        @SerializedName("id_users")
         private int id;
+        @SerializedName("nama")
         private String name;
         private String email;
         private String peran;

@@ -39,11 +39,7 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
 
-        btnLogin.setOnClickListener(v -> attemptLogin());
-
-        findViewById(R.id.tvRegister).setOnClickListener(v ->
-                startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
-    }
+        btnLogin.setOnClickListener(v -> attemptLogin());    }
 
     private void attemptLogin() {
         tilEmail.setError(null);
