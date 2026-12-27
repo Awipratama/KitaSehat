@@ -22,10 +22,10 @@ class PemeriksaanController extends Controller
 
     /** kategori => nama relasi tabel detail di model Pemeriksaan */
     private const RELASI_DETAIL = [
-        'balita'    => 'balita',
-        'remaja'    => 'remaja',
+        'balita' => 'balita',
+        'remaja' => 'remaja',
         'ibu_hamil' => 'ibuHamil',
-        'lansia'    => 'lansia',
+        'lansia' => 'lansia',
     ];
 
     /**
@@ -33,19 +33,19 @@ class PemeriksaanController extends Controller
      * INI USULAN: sesuaikan dengan pedoman posyandu yang dipakai.
      */
     private const RENTANG = [
-        'balita'    => ['bb' => [1, 30],   'tb' => [30, 130]],
-        'remaja'    => ['bb' => [15, 120], 'tb' => [100, 200]],
+        'balita' => ['bb' => [1, 30], 'tb' => [30, 130]],
+        'remaja' => ['bb' => [15, 120], 'tb' => [100, 200]],
         'ibu_hamil' => ['bb' => [25, 200], 'tb' => [120, 200]],
-        'lansia'    => ['bb' => [20, 200], 'tb' => [100, 200]],
+        'lansia' => ['bb' => [20, 200], 'tb' => [100, 200]],
     ];
 
     public function index(Request $request): JsonResponse
     {
         $query = $this->scoped($request)
             ->with(['warga:id_warga,nama,nik', 'kegiatan:id_kegiatan,tanggal,jenis'])
-            ->when($request->filled('id_kegiatan'), fn ($q) => $q->where('id_kegiatan', $request->query('id_kegiatan')))
-            ->when($request->filled('id_warga'), fn ($q) => $q->where('id_warga', $request->query('id_warga')))
-            ->when($request->filled('kategori'), fn ($q) => $q->where('kategori', $request->query('kategori')))
+            ->when($request->filled('id_kegiatan'), fn($q) => $q->where('id_kegiatan', $request->query('id_kegiatan')))
+            ->when($request->filled('id_warga'), fn($q) => $q->where('id_warga', $request->query('id_warga')))
+            ->when($request->filled('kategori'), fn($q) => $q->where('kategori', $request->query('kategori')))
             ->orderByDesc('id_pemeriksaan');
 
         return response()->json($query->paginate($this->perPage($request)));
@@ -65,8 +65,8 @@ class PemeriksaanController extends Controller
 
         $dasar = $request->validate([
             'id_kegiatan' => ['required', 'integer'],
-            'id_warga'    => ['required', 'integer'],
-            'kategori'    => ['required', Rule::in(self::KATEGORI)],
+            'id_warga' => ['required', 'integer'],
+            'kategori' => ['required', Rule::in(self::KATEGORI)],
         ]);
         $kategori = $dasar['kategori'];
 
@@ -75,10 +75,10 @@ class PemeriksaanController extends Controller
         $kegiatan = Kegiatan::query()->where('id_posyandu', $limit)->find($dasar['id_kegiatan']);
         $warga = Warga::query()->where('id_posyandu', $limit)->find($dasar['id_warga']);
 
-        if (! $kegiatan) {
+        if (!$kegiatan) {
             throw ValidationException::withMessages(['id_kegiatan' => 'Kegiatan tidak ditemukan.']);
         }
-        if (! $warga) {
+        if (!$warga) {
             throw ValidationException::withMessages(['id_warga' => 'Warga tidak ditemukan.']);
         }
         if ($kegiatan->jenis !== $kategori) {
@@ -99,23 +99,23 @@ class PemeriksaanController extends Controller
 
         $pemeriksaan = DB::transaction(function () use ($request, $dasar, $data, $kategori) {
             $p = Pemeriksaan::create([
-                'id_kegiatan'  => $dasar['id_kegiatan'],
-                'id_warga'     => $dasar['id_warga'],
-                'id_users'     => $request->user()->id_users,
-                'kategori'     => $kategori,
-                'berat_badan'  => $data['berat_badan'],
+                'id_kegiatan' => $dasar['id_kegiatan'],
+                'id_warga' => $dasar['id_warga'],
+                'id_users' => $request->user()->id_users,
+                'kategori' => $kategori,
+                'berat_badan' => $data['berat_badan'],
                 'tinggi_badan' => $data['tinggi_badan'],
-                'catatan'      => $data['catatan'] ?? null,
+                'catatan' => $data['catatan'] ?? null,
             ]);
 
-            $p->{self::RELASI_DETAIL[$kategori]}()->create($data['detail']);
+            $p->{self::RELASI_DETAIL[$kategori]}()->create($data['detail'] ?? []);
 
             return $p;
         });
 
         return response()->json([
             'message' => 'Pemeriksaan disimpan.',
-            'data'    => $this->muat($pemeriksaan),
+            'data' => $this->muat($pemeriksaan),
         ], 201);
     }
 
@@ -128,12 +128,12 @@ class PemeriksaanController extends Controller
         DB::transaction(function () use ($pemeriksaan, $data) {
             $pemeriksaan->update(Arr::only($data, ['berat_badan', 'tinggi_badan', 'catatan']));
             $pemeriksaan->{self::RELASI_DETAIL[$pemeriksaan->kategori]}()
-                ->updateOrCreate([], $data['detail']);
+                ->updateOrCreate([], $data['detail'] ?? []);
         });
 
         return response()->json([
             'message' => 'Pemeriksaan diperbarui.',
-            'data'    => $this->muat($pemeriksaan->fresh()),
+            'data' => $this->muat($pemeriksaan->fresh()),
         ]);
     }
 
@@ -149,8 +149,9 @@ class PemeriksaanController extends Controller
     {
         $limit = $this->limitedPosyandu($request);
 
-        return Pemeriksaan::query()->when($limit, fn ($q) => $q->whereHas(
-            'kegiatan', fn ($k) => $k->where('id_posyandu', $limit)
+        return Pemeriksaan::query()->when($limit, fn($q) => $q->whereHas(
+            'kegiatan',
+            fn($k) => $k->where('id_posyandu', $limit)
         ));
     }
 
@@ -179,14 +180,14 @@ class PemeriksaanController extends Controller
         [$tbMin, $tbMax] = self::RENTANG[$kategori]['tb'];
 
         $umum = [
-            'berat_badan'  => ['required', 'numeric', 'decimal:0,2', "between:{$bbMin},{$bbMax}"],
+            'berat_badan' => ['required', 'numeric', 'decimal:0,2', "between:{$bbMin},{$bbMax}"],
             'tinggi_badan' => ['required', 'numeric', 'decimal:0,1', "between:{$tbMin},{$tbMax}"],
-            'catatan'      => ['nullable', 'string', 'max:2000'],
-            'detail'       => ['present', 'array'],
+            'catatan' => ['nullable', 'string', 'max:2000'],
+            'detail' => ['present', 'array'],
         ];
 
         $tekanan = [
-            'detail.tekanan_sistolik'  => ['required', 'integer', 'between:60,260'],
+            'detail.tekanan_sistolik' => ['required', 'integer', 'between:60,260'],
             'detail.tekanan_diastolik' => ['required', 'integer', 'between:30,160', 'lt:detail.tekanan_sistolik'],
         ];
         $gulaDarah = ['nullable', 'integer', 'between:20,600'];
@@ -198,11 +199,11 @@ class PemeriksaanController extends Controller
             ],
             'remaja' => [
                 'detail.lingkar_lengan' => ['required', 'numeric', 'decimal:0,1', 'between:10,50'],
-                'detail.lingkar_perut'  => ['required', 'numeric', 'decimal:0,1', 'between:30,200'],
-                'detail.gula_darah'     => $gulaDarah,
+                'detail.lingkar_perut' => ['required', 'numeric', 'decimal:0,1', 'between:30,200'],
+                'detail.gula_darah' => $gulaDarah,
             ],
             'ibu_hamil' => $tekanan + [
-                'detail.usia_kehamilan'      => ['required', 'integer', 'between:1,45'],
+                'detail.usia_kehamilan' => ['required', 'integer', 'between:1,45'],
                 'detail.lingkar_lengan_atas' => ['nullable', 'numeric', 'decimal:0,1', 'between:10,50'],
             ],
             'lansia' => $tekanan + [
