@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-18:12
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-18:12
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-18:12
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-18:12
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\4853d7a532918060f0e282a45fbcb044\workspace\transformed\material-1.12.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\awipr\.gradle\caches\9.1.0\transforms\25b312a09c9dbca181dbedfb82f8d9db\workspace\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\c2a8db719c2a3fb79b9faf692de0266a\workspace\transformed\appcompat-resources-1.7.0\AndroidManifest.xml:2:1-7:12
@@ -58,8 +58,8 @@ ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManife
 	android:name
 		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:2:22-64
 application
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-17:19
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-17:19
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-26:19
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-26:19
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\4853d7a532918060f0e282a45fbcb044\workspace\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\4853d7a532918060f0e282a45fbcb044\workspace\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\awipr\.gradle\caches\9.1.0\transforms\25b312a09c9dbca181dbedfb82f8d9db\workspace\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -85,37 +85,79 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\awipr\.gradle\cach
 	android:theme
 		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:44-82
 	android:networkSecurityConfig
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:83-143
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:5:9-69
 activity#com.kitasehat.app.SplashActivity
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:5:9-10:20
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:6:9-12:20
 	android:exported
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:5:50-73
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:6:50-73
 	android:theme
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:5:74-119
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:7:13-58
 	android:name
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:5:19-49
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:6:19-49
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:6:13-9:29
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:8:13-11:29
 action#android.intent.action.MAIN
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:7:17-68
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:9:17-69
 	android:name
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:7:25-66
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:9:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:8:17-76
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:10:17-77
 	android:name
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:8:27-74
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:10:27-74
 activity#com.kitasehat.app.LoginActivity
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:13:9-75
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:15:9-76
 	android:exported
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:13:49-73
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:15:49-73
 	android:name
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:13:19-48
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:15:19-48
 activity#com.kitasehat.app.HomeActivity
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:16:9-74
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:18:9-75
 	android:exported
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:16:48-72
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:18:48-72
 	android:name
-		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:16:19-47
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:18:19-47
+activity#com.kitasehat.app.KegiatanActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:19:9-79
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:19:52-76
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:19:19-51
+activity#com.kitasehat.app.WargaActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:20:9-76
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:20:49-73
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:20:19-48
+activity#com.kitasehat.app.TambahWargaActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:21:9-82
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:21:55-79
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:21:19-54
+activity#com.kitasehat.app.PemeriksaanActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:22:9-82
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:22:55-79
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:22:19-54
+activity#com.kitasehat.app.RiwayatActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:23:9-78
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:23:51-75
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:23:19-50
+activity#com.kitasehat.app.TindakLanjutActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:24:9-83
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:24:56-80
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:24:19-55
+activity#com.kitasehat.app.PengaturanActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:25:9-81
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:25:54-78
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:25:19-53
 uses-sdk
 INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml

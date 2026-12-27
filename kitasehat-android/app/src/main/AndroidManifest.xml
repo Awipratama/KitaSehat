@@ -1,24 +1,27 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <application android:label="KitaSehat" android:theme="@style/Theme.KitaSehat" android:networkSecurityConfig="@xml/network_security_config">
-        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/Theme.KitaSehat.Splash">
+    <application android:label="KitaSehat" android:theme="@style/Theme.KitaSehat"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity android:name=".SplashActivity" android:exported="true"
+            android:theme="@style/Theme.KitaSehat.Splash">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        
+
         <!-- Auth Declaration -->
-        <activity android:name=".LoginActivity" android:exported="false"/>
+        <activity android:name=".LoginActivity" android:exported="false" />
 
         <!-- Homepage -->
-        <activity android:name=".HomeActivity" android:exported="false"/>
-        <activity android:name=".KegiatanActivity" android:exported="false"/>
-        <activity android:name=".WargaActivity" android:exported="false"/>
-        <activity android:name=".TambahWargaActivity" android:exported="false"/>
-        <activity android:name=".PemeriksaanActivity" android:exported="false"/>
-        <activity android:name=".RiwayatActivity" android:exported="false"/>
-        <activity android:name=".TindakLanjutActivity" android:exported="false"/>
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".KegiatanActivity" android:exported="false" />
+        <activity android:name=".WargaActivity" android:exported="false" />
+        <activity android:name=".TambahWargaActivity" android:exported="false" />
+        <activity android:name=".PemeriksaanActivity" android:exported="false" />
+        <activity android:name=".RiwayatActivity" android:exported="false" />
+        <activity android:name=".TindakLanjutActivity" android:exported="false" />
+        <activity android:name=".PengaturanActivity" android:exported="false" />
     </application>
 </manifest>

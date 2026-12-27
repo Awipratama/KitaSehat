@@ -1,11 +1,12 @@
 package com.kitasehat.app;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
 import com.google.gson.*;
 import androidx.core.content.ContextCompat;
-public class HomeActivity extends BaseActivity {
 
+public class HomeActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,9 +29,7 @@ public class HomeActivity extends BaseActivity {
         on(R.id.navData, RiwayatActivity.class, null);
         on(R.id.navLaporan, TindakLanjutActivity.class, null);
         on(R.id.btnSearch, WargaActivity.class, null);
-        findViewById(R.id.navPengaturan).setOnClickListener(v -> new android.app.AlertDialog.Builder(this)
-                .setMessage("Keluar dari akun?").setNegativeButton("Batal", null)
-                .setPositiveButton("Keluar", (d, w) -> send(api().post("logout", new JsonObject()), null, r -> logout())).show());
+        on(R.id.navPengaturan, PengaturanActivity.class, null);
     }
 
     private void on(int id, Class<?> c, String jenis) {

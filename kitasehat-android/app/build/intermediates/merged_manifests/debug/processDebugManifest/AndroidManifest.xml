@@ -43,6 +43,27 @@
         <activity
             android:name="com.kitasehat.app.HomeActivity"
             android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.KegiatanActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.WargaActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.TambahWargaActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.PemeriksaanActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.RiwayatActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.TindakLanjutActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.PengaturanActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"

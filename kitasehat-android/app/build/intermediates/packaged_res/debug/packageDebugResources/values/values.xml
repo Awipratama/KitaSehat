@@ -35,7 +35,9 @@
     <string name="register_subtitle">Daftar untuk mulai menggunakan KitaSehat</string>
     <string name="register_title">Ayo Daftarkan Diri Anda</string>
     <string name="welcome_text">KitaSehat</string>
-    <style name="Theme.KitaSehat" parent="Theme.Material3.Light.NoActionBar"/>
+    <style name="Theme.KitaSehat" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+    </style>
     <style name="Theme.KitaSehat.Splash" parent="Theme.Material3.Light.NoActionBar">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowBackground">@color/splash_bg</item>

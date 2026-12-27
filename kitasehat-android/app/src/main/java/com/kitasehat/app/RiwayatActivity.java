@@ -8,9 +8,28 @@ import com.google.gson.*;
 public class RiwayatActivity extends BaseActivity {
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
+        load("");
+    }
+
+    private void load(String kategori) {
         screen("Riwayat pemeriksaan");
+        LinearLayout chips = new LinearLayout(this);
+        for (String k : new String[]{"", "balita", "remaja", "ibu_hamil", "lansia"}) {
+            com.google.android.material.button.MaterialButton c = new com.google.android.material.button.MaterialButton(this);
+            c.setText(k.isEmpty() ? "Semua" : k.replace('_', ' '));
+            c.setAlpha(k.equals(kategori) ? 1f : 0.5f);
+            c.setOnClickListener(v -> load(k));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+            p.setMarginEnd(dp(8));
+            chips.addView(c, p);
+        }
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.addView(chips);
+        box.addView(hs);
         text("Ketuk data untuk menambah tindak lanjut.");
-        list("pemeriksaan?per_page=100", p -> {
+        android.view.View halaman = box;
+        list("pemeriksaan?per_page=100&kategori=" + kategori, p -> {
+            if (box != halaman) return; // filter sudah diganti
             if (p == null) { text("Belum ada data."); return; }
             String nama = str(obj(p, "warga"), "nama");
             card(nama + "\n" + str(p, "kategori") + " \u00b7 " + day(obj(p, "kegiatan"), "tanggal")
