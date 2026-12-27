@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class SplashActivity extends AppCompatActivity {
 
-    private static final long DELAY_MS = 4000;
+    private static final long DELAY_MS = 1500;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
@@ -18,7 +18,7 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
 
         handler.postDelayed(() -> {
-            startActivity(new Intent(SplashActivity.this, LoginActivity.class));
+            startActivity(new Intent(SplashActivity.this, new com.kitasehat.app.util.SessionManager(this).isLoggedIn() ? HomeActivity.class : LoginActivity.class));
             finish();
         }, DELAY_MS);
     }

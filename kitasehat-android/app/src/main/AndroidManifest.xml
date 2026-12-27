@@ -14,5 +14,11 @@
 
         <!-- Homepage -->
         <activity android:name=".HomeActivity" android:exported="false"/>
+        <activity android:name=".KegiatanActivity" android:exported="false"/>
+        <activity android:name=".WargaActivity" android:exported="false"/>
+        <activity android:name=".TambahWargaActivity" android:exported="false"/>
+        <activity android:name=".PemeriksaanActivity" android:exported="false"/>
+        <activity android:name=".RiwayatActivity" android:exported="false"/>
+        <activity android:name=".TindakLanjutActivity" android:exported="false"/>
     </application>
 </manifest>

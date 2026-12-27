@@ -1,17 +1,11 @@
-package com.kitasehat.app; // sesuaikan dengan package-mu
-
+package com.kitasehat.app;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.TextView;
-import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
+import android.widget.*;
+import com.google.gson.*;
 import androidx.core.content.ContextCompat;
+public class HomeActivity extends BaseActivity {
 
-public class HomeActivity extends AppCompatActivity {
-
-    private boolean offlineMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,43 +15,39 @@ public class HomeActivity extends AppCompatActivity {
         // Status bar menyatu dengan header
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.pk_header_top));
 
-        // Data user (nanti isi dari SessionManager / respons login)
-        TextView txtUserName = findViewById(R.id.txtUserName);
-        TextView txtUserRole = findViewById(R.id.txtUserRole);
-        // txtUserName.setText(session.getName());
-        // txtUserRole.setText("Petugas " + session.getPeran() + " " +
-        // session.getNamaPosyandu());
-
-        findViewById(R.id.btnNotification).setOnClickListener(v -> toast("Notifikasi"));
-        findViewById(R.id.cardJadwal).setOnClickListener(v -> toast("Jadwal Posyandu"));
-        findViewById(R.id.btnTindakLanjut).setOnClickListener(v -> toast("Daftar Tindak Lanjut"));
-        findViewById(R.id.btnModeOffline).setOnClickListener(v -> toggleOffline());
-
-        // Menu layanan
-        findViewById(R.id.menuBalita).setOnClickListener(v -> toast("Pendataan Balita"));
-        findViewById(R.id.menuRemaja).setOnClickListener(v -> toast("Pendataan Remaja"));
-        findViewById(R.id.menuIbuHamil).setOnClickListener(v -> toast("Pendataan Ibu Hamil"));
-        findViewById(R.id.menuLansia).setOnClickListener(v -> toast("Pendataan Lansia Desa"));
-        findViewById(R.id.menuMakanan).setOnClickListener(v -> toast("Informasi Makanan Gratis"));
-        findViewById(R.id.menuTambahPeserta).setOnClickListener(v -> toast("Tambah Data Peserta"));
-
-        // Bottom nav
-        findViewById(R.id.navBeranda).setOnClickListener(v -> {
-            /* sudah di Beranda */ });
-        findViewById(R.id.navData).setOnClickListener(v -> toast("Data"));
-        findViewById(R.id.navLaporan).setOnClickListener(v -> toast("Laporan"));
-        findViewById(R.id.navPengaturan).setOnClickListener(v -> toast("Pengaturan"));
-        findViewById(R.id.btnSearch).setOnClickListener(v -> toast("Cari"));
+        for (int id : new int[]{R.id.btnNotification, R.id.btnModeOffline, R.id.menuMakanan})
+            findViewById(id).setVisibility(android.view.View.INVISIBLE);
+        on(R.id.cardJadwal, TindakLanjutActivity.class, null);
+        findViewById(R.id.cardJadwal).setOnClickListener(null);
+        on(R.id.btnTindakLanjut, TindakLanjutActivity.class, null);
+        on(R.id.menuBalita, KegiatanActivity.class, "balita");
+        on(R.id.menuRemaja, KegiatanActivity.class, "remaja");
+        on(R.id.menuIbuHamil, KegiatanActivity.class, "ibu_hamil");
+        on(R.id.menuLansia, KegiatanActivity.class, "lansia");
+        on(R.id.menuTambahPeserta, TambahWargaActivity.class, null);
+        on(R.id.navData, RiwayatActivity.class, null);
+        on(R.id.navLaporan, TindakLanjutActivity.class, null);
+        on(R.id.btnSearch, WargaActivity.class, null);
+        findViewById(R.id.navPengaturan).setOnClickListener(v -> new android.app.AlertDialog.Builder(this)
+                .setMessage("Keluar dari akun?").setNegativeButton("Batal", null)
+                .setPositiveButton("Keluar", (d, w) -> send(api().post("logout", new JsonObject()), null, r -> logout())).show());
     }
 
-    private void toggleOffline() {
-        offlineMode = !offlineMode;
-        TextView label = findViewById(R.id.txtModeOffline);
-        label.setText(offlineMode ? "Offline Aktif" : "Mode Offline");
-        toast(offlineMode ? "Mode offline diaktifkan" : "Mode offline dimatikan");
+    private void on(int id, Class<?> c, String jenis) {
+        findViewById(id).setOnClickListener(v -> startActivity(new Intent(this, c).putExtra("jenis", jenis)));
     }
 
-    private void toast(String msg) {
-        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+    @Override protected void onResume() {
+        super.onResume();
+        send(api().get("me"), null, r -> {
+            JsonObject u = obj(r, "data"), p = obj(u, "posyandu");
+            ((TextView) findViewById(R.id.txtUserName)).setText(str(u, "nama"));
+            ((TextView) findViewById(R.id.txtUserRole)).setText(str(u, "peran").replace('_', ' ') + (p == null ? "" : " \u00b7 " + str(p, "nama")));
+        });
+        send(api().get("kegiatan/berikutnya"), null, r -> {
+            JsonObject k = obj(r, "data");
+            ((TextView) findViewById(R.id.txtJadwalTanggal)).setText(k == null ? "Belum ada jadwal" : day(k, "tanggal"));
+            ((TextView) findViewById(R.id.txtJadwalJenis)).setText(k == null ? "" : "Posyandu " + str(k, "jenis").replace('_', ' '));
+        });
     }
 }
