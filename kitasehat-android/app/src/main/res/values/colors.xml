@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="splash_bg">#0F5132</color>
+
+    <!-- Main Color -->
+    <color name="primary">#A61B35</color>
+    <color name="secondary">#C83E4D</color>
+    <color name="bg">#E5E5E5</color>
+    <color name="text">#4B4B4B</color>
+    <color name="placeholder">#808080</color>
+    <color name="border">#BDBDBD</color>
+</resources>

@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:label="KitaSehat" android:theme="@style/Theme.KitaSehat" android:networkSecurityConfig="@xml/network_security_config">
+        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/Theme.KitaSehat.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        
+        <!-- Auth Declaration -->
+        <activity android:name=".LoginActivity" android:exported="false"/>
+        <activity android:name=".RegisterActivity" android:exported="false" />
+
+        <activity android:name=".MainActivity" android:exported="false"/>
+        <activity android:name=".HomeActivity" android:exported="false"/>
+    </application>
+</manifest>
