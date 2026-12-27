@@ -3,6 +3,11 @@
     <color name="bg">#E5E5E5</color>
     <color name="black">#FF000000</color>
     <color name="border">#BDBDBD</color>
+    <color name="pk_cream">#FFF6EC</color>
+    <color name="pk_header_top">#FBE3D0</color>
+    <color name="pk_primary">#A61B35</color>
+    <color name="pk_primary_dark">#7D1428</color>
+    <color name="pk_text_dark">#2B2B2B</color>
     <color name="placeholder">#808080</color>
     <color name="primary">#A61B35</color>
     <color name="secondary">#C83E4D</color>

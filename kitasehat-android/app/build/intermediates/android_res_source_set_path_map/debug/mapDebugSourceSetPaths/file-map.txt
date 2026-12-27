@@ -25,10 +25,10 @@ com.kitasehat.app-annotation-experimental-1.4.0-23 C:\Users\awipr\.gradle\caches
 com.kitasehat.app-cardview-1.0.0-24 C:\Users\awipr\.gradle\caches\9.1.0\transforms\f0d3a09c94da1253eaf24bcd929ef798\workspace\transformed\cardview-1.0.0\res
 com.kitasehat.app-emoji2-views-helper-1.3.0-25 C:\Users\awipr\.gradle\caches\9.1.0\transforms\f33d6935619fdc906d9ab7f9934c95f1\workspace\transformed\emoji2-views-helper-1.3.0\res
 com.kitasehat.app-drawerlayout-1.1.1-26 C:\Users\awipr\.gradle\caches\9.1.0\transforms\f81dc9d030eec0601d726ed5000e2775\workspace\transformed\drawerlayout-1.1.1\res
-com.kitasehat.app-pngs-27 D:\Android Project\KitaSehat\app\build\generated\res\pngs\debug
-com.kitasehat.app-updated_navigation_xml-28 D:\Android Project\KitaSehat\app\build\generated\updated_navigation_xml\debug
-com.kitasehat.app-packageDebugResources-29 D:\Android Project\KitaSehat\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.kitasehat.app-packageDebugResources-30 D:\Android Project\KitaSehat\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.kitasehat.app-debug-31 D:\Android Project\KitaSehat\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.kitasehat.app-debug-32 D:\Android Project\KitaSehat\app\src\debug\res
-com.kitasehat.app-main-33 D:\Android Project\KitaSehat\app\src\main\res
+com.kitasehat.app-pngs-27 C:\laragon\www\kitasehat\kitasehat-android\app\build\generated\res\pngs\debug
+com.kitasehat.app-updated_navigation_xml-28 C:\laragon\www\kitasehat\kitasehat-android\app\build\generated\updated_navigation_xml\debug
+com.kitasehat.app-packageDebugResources-29 C:\laragon\www\kitasehat\kitasehat-android\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.kitasehat.app-packageDebugResources-30 C:\laragon\www\kitasehat\kitasehat-android\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.kitasehat.app-debug-31 C:\laragon\www\kitasehat\kitasehat-android\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.kitasehat.app-debug-32 C:\laragon\www\kitasehat\kitasehat-android\app\src\debug\res
+com.kitasehat.app-main-33 C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res

@@ -38,14 +38,10 @@
         <activity
             android:name="com.kitasehat.app.LoginActivity"
             android:exported="false" />
+
+        <!-- Homepage -->
         <activity
-            android:name="com.kitasehat.app.RegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.kitasehat.app.MainActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.kitasehat.app.BerandaActivity"
+            android:name="com.kitasehat.app.HomeActivity"
             android:exported="false" />
 
         <provider

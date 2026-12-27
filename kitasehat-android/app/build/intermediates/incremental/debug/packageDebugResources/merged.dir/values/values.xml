@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#E5E5E5</color>
+    <color name="black">#FF000000</color>
+    <color name="border">#BDBDBD</color>
+    <color name="pk_cream">#FFF6EC</color>
+    <color name="pk_header_top">#FBE3D0</color>
+    <color name="pk_primary">#A61B35</color>
+    <color name="pk_primary_dark">#7D1428</color>
+    <color name="pk_text_dark">#2B2B2B</color>
+    <color name="placeholder">#808080</color>
+    <color name="primary">#A61B35</color>
+    <color name="secondary">#C83E4D</color>
+    <color name="splash_bg">#0F5132</color>
+    <color name="text">#4B4B4B</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="app_name">KitaSehat</string>
+    <string name="beranda_text">Selamat datang di Beranda KitaSehat</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_mulai">Mulai</string>
+    <string name="btn_register">Daftar</string>
+    <string name="forgot_password">Lupa kata sandi?</string>
+    <string name="have_account">Sudah punya akun?</string>
+    <string name="hint_confirm_password">Konfirmasi kata sandi</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_name">Nama lengkap</string>
+    <string name="hint_nik">NIK</string>
+    <string name="hint_password">Kata sandi</string>
+    <string name="login_now">Masuk</string>
+    <string name="login_subtitle">Masuk untuk mengakses Aplikasi KitaSehat</string>
+    <string name="login_title">Selamat Datang</string>
+    <string name="logo_desc">Logo KitaSehat</string>
+    <string name="no_account">Belum punya akun?</string>
+    <string name="register_now">Daftar</string>
+    <string name="register_subtitle">Daftar untuk mulai menggunakan KitaSehat</string>
+    <string name="register_title">Ayo Daftarkan Diri Anda</string>
+    <string name="welcome_text">KitaSehat</string>
+    <style name="Theme.KitaSehat" parent="Theme.Material3.Light.NoActionBar"/>
+    <style name="Theme.KitaSehat.Splash" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/splash_bg</item>
+    </style>
+</resources>
