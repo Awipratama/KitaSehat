@@ -6,25 +6,21 @@ import android.widget.*;
 import com.google.gson.*;
 
 public class KegiatanActivity extends BaseActivity {
-    @Override protected void onResume() { super.onResume(); load(); }
-    private void load() {
+    @Override protected void onCreate(Bundle s) {
+        super.onCreate(s);
+        setContentView(R.layout.activity_kegiatan);
         String jenis = getIntent().getStringExtra("jenis");
-        screen("Kegiatan " + jenis.replace('_', ' '));
-        button("+ Jadwal baru", () -> {
-            screen("Jadwal baru");
-            EditText tgl = date("Tanggal"), ket = input("Keterangan (opsional)", 1);
-            Button[] b = new Button[1];
-            b[0] = button("Simpan", () -> {
-                JsonObject o = new JsonObject();
-                o.addProperty("jenis", jenis); put(o, "tanggal", tgl); put(o, "keterangan", ket);
-                send(api().post("kegiatan", o), b[0], r -> load());
-            });
-        });
-        list("kegiatan?per_page=100&jenis=" + jenis, k -> {
-            if (k == null) { text("Belum ada jadwal."); return; }
-            card(day(k, "tanggal") + "\n" + str(k, "keterangan") + "\nDiperiksa: " + str(k, "pemeriksaan_count"),
+        judul("Kegiatan " + jenis.replace('_', ' '));
+        klik(R.id.btnBaru, () -> startActivity(new Intent(this, TambahKegiatanActivity.class).putExtra("jenis", jenis)));
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        String jenis = getIntent().getStringExtra("jenis");
+        LinearLayout daftar = findViewById(R.id.daftar);
+        list("kegiatan?per_page=100&jenis=" + jenis, daftar, k ->
+            card(daftar, day(k, "tanggal"), str(k, "keterangan") + "\nDiperiksa: " + str(k, "pemeriksaan_count"),
                 () -> startActivity(new Intent(this, WargaActivity.class)
-                        .putExtra("jenis", jenis).putExtra("id_kegiatan", str(k, "id_kegiatan"))));
-        });
+                        .putExtra("jenis", jenis).putExtra("id_kegiatan", str(k, "id_kegiatan")))));
     }
 }

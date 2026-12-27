@@ -11,16 +11,16 @@ public class PengaturanActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
-        screen("Pengaturan");
-        android.widget.TextView profil = card("Memuat profil...", null);
+        setContentView(R.layout.activity_pengaturan);
+        android.widget.TextView profil = findViewById(R.id.txtProfil);
         send(api().get("me"), null, r -> {
             JsonObject u = obj(r, "data"), p = obj(u, "posyandu");
             profil.setText(str(u, "nama") + "\n" + str(u, "email")
                     + "\nPeran: " + str(u, "peran").replace('_', ' ')
                     + "\nPosyandu: " + str(p, "nama") + "\nDesa: " + str(p, "desa"));
         });
-        card("Versi aplikasi: " + versi(), null);
-        button("Keluar dari akun", () -> new android.app.AlertDialog.Builder(this)
+        ((android.widget.TextView) findViewById(R.id.txtVersi)).setText("Versi aplikasi: " + versi());
+        klik(R.id.btnKeluar, () -> new android.app.AlertDialog.Builder(this)
                 .setMessage("Keluar dari akun?").setNegativeButton("Batal", null)
                 .setPositiveButton("Keluar", (d, w) -> send(api().post("logout", new JsonObject()), null, r -> logout()))
                 .show());

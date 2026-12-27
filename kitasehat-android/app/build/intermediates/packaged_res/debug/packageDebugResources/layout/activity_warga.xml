@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/KS.Screen">
+
+    <LinearLayout style="@style/KS.Content">
+
+        <TextView
+            style="@style/KS.Title"
+            android:id="@+id/txtJudul"
+            android:text="Data Warga" />
+
+        <EditText
+            style="@style/KS.Input"
+            android:id="@+id/inCari"
+            android:hint="Cari nama atau NIK"
+            android:inputType="text" />
+
+        <Button
+            style="@style/KS.Button"
+            android:id="@+id/btnCari"
+            android:text="Cari" />
+
+        <Button
+            style="@style/KS.Button"
+            android:id="@+id/btnTambah"
+            android:text="+ Tambah warga" />
+
+        <LinearLayout
+            android:id="@+id/daftar"
+            style="@style/KS.List" />
+
+    </LinearLayout>
+</ScrollView>

@@ -5,71 +5,32 @@ import android.os.Bundle;
 import android.widget.*;
 import com.google.gson.*;
 import android.app.DatePickerDialog;
-import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.android.material.button.MaterialButton;
 import com.kitasehat.app.network.*;
 import com.kitasehat.app.util.SessionManager;
 import retrofit2.*;
 
 public abstract class BaseActivity extends AppCompatActivity {
     
-    protected LinearLayout box;
     protected interface Done { void ok(JsonObject r); }
     protected ApiService api() { return ApiClient.getService(this); }
-    protected int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
-    protected void screen(String title) {
-        ScrollView sv = new ScrollView(this);
-        sv.setBackgroundColor(getColor(R.color.pk_cream));
-        box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(24), dp(20), dp(32));
-        sv.addView(box);
-        setContentView(sv);
-        TextView t = text(title);
-        t.setTextSize(24); t.setTextColor(getColor(R.color.pk_primary));
-    }
-    private <T extends View> T add(T v) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = dp(12);
-        box.addView(v, p);
-        return v;
-    }
-    protected TextView text(String s) {
-        TextView t = add(new TextView(this));
-        t.setText(s); t.setTextColor(getColor(R.color.pk_text_dark));
-        return t;
-    }
-    protected TextView card(String s, Runnable click) {
-        TextView t = text(s);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(getColor(R.color.white)); g.setCornerRadius(dp(16));
-        g.setStroke(dp(1), getColor(R.color.border));
-        t.setBackground(g); t.setTextSize(16); t.setPadding(dp(16), dp(16), dp(16), dp(16));
-        if (click != null) t.setOnClickListener(v -> click.run());
-        return t;
-    }
-    protected EditText input(String hint, int type) {
-        EditText e = add(new EditText(this));
-        e.setHint(hint); e.setInputType(type);
-        return e;
-    }
-    protected EditText number(String hint) { return input(hint, 0x2002); }
-    protected EditText date(String hint) {
-        EditText e = input(hint, 0);
-        e.setFocusable(false);
-        e.setOnClickListener(v -> {
+    protected EditText edit(int id) { return findViewById(id); }
+    protected void judul(String s) { ((TextView) findViewById(R.id.txtJudul)).setText(s); }
+    protected void klik(int id, Runnable aksi) { findViewById(id).setOnClickListener(v -> aksi.run()); }
+    protected void tanggal(int id) {
+        klik(id, () -> {
             java.util.Calendar c = java.util.Calendar.getInstance();
-            new DatePickerDialog(this, (d, y, m, day) -> e.setText(String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, day)),
+            new DatePickerDialog(this, (d, y, m, hari) -> edit(id).setText(String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, hari)),
                     c.get(1), c.get(2), c.get(5)).show();
         });
-        return e;
     }
-    protected MaterialButton button(String s, Runnable click) {
-        MaterialButton b = add(new MaterialButton(this));
-        b.setText(s); b.setOnClickListener(v -> click.run());
-        return b;
+    protected void card(LinearLayout daftar, String nama, String info, Runnable aksi) {
+        android.view.View v = getLayoutInflater().inflate(R.layout.item_card, daftar, false);
+        ((TextView) v.findViewById(R.id.txtNama)).setText(nama);
+        ((TextView) v.findViewById(R.id.txtInfo)).setText(info);
+        if (aksi != null) v.setOnClickListener(x -> aksi.run());
+        daftar.addView(v);
     }
     protected static String val(EditText e) { return e.getText().toString().trim(); }
     protected static void put(JsonObject o, String k, EditText e) {
@@ -113,11 +74,15 @@ public abstract class BaseActivity extends AppCompatActivity {
             }
         });
     }
-    protected void list(String path, java.util.function.Consumer<JsonObject> row) {
+    protected void list(String path, LinearLayout daftar, java.util.function.Consumer<JsonObject> row) {
+        Object tiket = new Object();
+        daftar.setTag(tiket);
+        daftar.removeAllViews();
         send(api().get(path), null, r -> {
-            JsonArray a = r.getAsJsonArray("data");
-            if (a.size() == 0) row.accept(null);
-            for (JsonElement e : a) row.accept(e.getAsJsonObject());
+            if (daftar.getTag() != tiket) return; // sudah ada permintaan yang lebih baru
+            daftar.removeAllViews();
+            for (JsonElement e : r.getAsJsonArray("data")) row.accept(e.getAsJsonObject());
+            if (daftar.getChildCount() == 0) card(daftar, "Belum ada data", "", null);
         });
     }
 }

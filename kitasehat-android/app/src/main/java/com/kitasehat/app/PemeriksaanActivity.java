@@ -8,27 +8,27 @@ import com.google.gson.*;
 public class PemeriksaanActivity extends BaseActivity {
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
+        setContentView(R.layout.activity_pemeriksaan);
         Intent i = getIntent();
         String jenis = i.getStringExtra("jenis");
-        screen("Periksa " + i.getStringExtra("nama"));
-        EditText bb = number("Berat badan (kg)"), tb = number("Tinggi badan (cm)");
-        String[] f = jenis.equals("balita") ? new String[]{"lingkar_kepala", "lingkar_lengan"}
-                : jenis.equals("remaja") ? new String[]{"lingkar_lengan", "lingkar_perut", "gula_darah"}
-                : jenis.equals("ibu_hamil") ? new String[]{"usia_kehamilan", "tekanan_sistolik", "tekanan_diastolik", "lingkar_lengan_atas"}
-                : new String[]{"tekanan_sistolik", "tekanan_diastolik", "gula_darah"};
-        EditText[] d = new EditText[f.length];
-        for (int n = 0; n < f.length; n++) d[n] = number(f[n].replace('_', ' '));
-        EditText cat = input("Catatan", 1);
-        Button[] b = new Button[1];
-        b[0] = button("Simpan pemeriksaan", () -> {
+        judul("Periksa " + i.getStringExtra("nama"));
+        int[] f = jenis.equals("balita") ? new int[]{R.id.lingkar_kepala, R.id.lingkar_lengan}
+                : jenis.equals("remaja") ? new int[]{R.id.lingkar_lengan, R.id.lingkar_perut, R.id.gula_darah}
+                : jenis.equals("ibu_hamil") ? new int[]{R.id.usia_kehamilan, R.id.tekanan_sistolik, R.id.tekanan_diastolik, R.id.lingkar_lengan_atas}
+                : new int[]{R.id.tekanan_sistolik, R.id.tekanan_diastolik, R.id.gula_darah};
+        for (int id : f) findViewById(id).setVisibility(android.view.View.VISIBLE);
+        findViewById(R.id.btnSimpan).setOnClickListener(v -> {
             JsonObject o = new JsonObject(), det = new JsonObject();
             o.addProperty("id_kegiatan", i.getStringExtra("id_kegiatan"));
             o.addProperty("id_warga", i.getStringExtra("id_warga"));
             o.addProperty("kategori", jenis);
-            put(o, "berat_badan", bb); put(o, "tinggi_badan", tb); put(o, "catatan", cat);
-            for (int n = 0; n < f.length; n++) put(det, f[n], d[n]);
+            put(o, "berat_badan", edit(R.id.berat_badan));
+            put(o, "tinggi_badan", edit(R.id.tinggi_badan));
+            put(o, "catatan", edit(R.id.inCatatan));
+            // id di XML sama dengan nama field API
+            for (int id : f) put(det, getResources().getResourceEntryName(id), edit(id));
             o.add("detail", det);
-            send(api().post("pemeriksaan", o), b[0], r -> { toast("Tersimpan"); finish(); });
+            send(api().post("pemeriksaan", o), v, r -> { toast("Tersimpan"); finish(); });
         });
     }
 }

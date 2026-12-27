@@ -64,6 +64,12 @@
         <activity
             android:name="com.kitasehat.app.PengaturanActivity"
             android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.TambahKegiatanActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kitasehat.app.TambahTindakLanjutActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"

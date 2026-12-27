@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-27:12
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-29:12
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-29:12
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-29:12
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:1:1-29:12
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\4853d7a532918060f0e282a45fbcb044\workspace\transformed\material-1.12.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\awipr\.gradle\caches\9.1.0\transforms\25b312a09c9dbca181dbedfb82f8d9db\workspace\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\c2a8db719c2a3fb79b9faf692de0266a\workspace\transformed\appcompat-resources-1.7.0\AndroidManifest.xml:2:1-7:12
@@ -58,8 +58,8 @@ ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManife
 	android:name
 		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:2:22-64
 application
-ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-26:19
-INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-26:19
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-28:19
+INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:4:5-28:19
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\4853d7a532918060f0e282a45fbcb044\workspace\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\awipr\.gradle\caches\9.1.0\transforms\4853d7a532918060f0e282a45fbcb044\workspace\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\awipr\.gradle\caches\9.1.0\transforms\25b312a09c9dbca181dbedfb82f8d9db\workspace\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -158,6 +158,18 @@ ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManife
 		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:25:54-78
 	android:name
 		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:25:19-53
+activity#com.kitasehat.app.TambahKegiatanActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:26:9-84
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:26:58-82
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:26:19-57
+activity#com.kitasehat.app.TambahTindakLanjutActivity
+ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:27:9-88
+	android:exported
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:27:62-86
+	android:name
+		ADDED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml:27:19-61
 uses-sdk
 INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\laragon\www\kitasehat\kitasehat-android\app\src\main\AndroidManifest.xml

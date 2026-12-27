@@ -8,42 +8,26 @@ import com.google.gson.*;
 public class RiwayatActivity extends BaseActivity {
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
+        setContentView(R.layout.activity_riwayat);
+        android.view.ViewGroup chips = findViewById(R.id.chips);
+        for (int n = 0; n < chips.getChildCount(); n++)
+            chips.getChildAt(n).setOnClickListener(v -> load((String) v.getTag()));
         load("");
     }
 
     private void load(String kategori) {
-        screen("Riwayat pemeriksaan");
-        LinearLayout chips = new LinearLayout(this);
-        for (String k : new String[]{"", "balita", "remaja", "ibu_hamil", "lansia"}) {
-            com.google.android.material.button.MaterialButton c = new com.google.android.material.button.MaterialButton(this);
-            c.setText(k.isEmpty() ? "Semua" : k.replace('_', ' '));
-            c.setAlpha(k.equals(kategori) ? 1f : 0.5f);
-            c.setOnClickListener(v -> load(k));
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
-            p.setMarginEnd(dp(8));
-            chips.addView(c, p);
+        android.view.ViewGroup chips = findViewById(R.id.chips);
+        for (int n = 0; n < chips.getChildCount(); n++) {
+            android.view.View c = chips.getChildAt(n);
+            c.setAlpha(kategori.equals(c.getTag()) ? 1f : 0.5f);
         }
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.addView(chips);
-        box.addView(hs);
-        text("Ketuk data untuk menambah tindak lanjut.");
-        android.view.View halaman = box;
-        list("pemeriksaan?per_page=100&kategori=" + kategori, p -> {
-            if (box != halaman) return; // filter sudah diganti
-            if (p == null) { text("Belum ada data."); return; }
+        LinearLayout daftar = findViewById(R.id.daftar);
+        list("pemeriksaan?per_page=100&kategori=" + kategori, daftar, p -> {
             String nama = str(obj(p, "warga"), "nama");
-            card(nama + "\n" + str(p, "kategori") + " \u00b7 " + day(obj(p, "kegiatan"), "tanggal")
-                    + "\nBB " + str(p, "berat_badan") + " kg \u00b7 TB " + str(p, "tinggi_badan") + " cm", () -> {
-                screen("Tindak lanjut: " + nama);
-                EditText des = input("Deskripsi", 1), tgl = date("Tanggal");
-                Button[] b = new Button[1];
-                b[0] = button("Simpan", () -> {
-                    JsonObject o = new JsonObject();
-                    put(o, "deskripsi", des); put(o, "tanggal", tgl);
-                    send(api().post("pemeriksaan/" + str(p, "id_pemeriksaan") + "/tindak-lanjut", o), b[0],
-                            r -> { toast("Tersimpan"); finish(); });
-                });
-            });
+            card(daftar, nama, str(p, "kategori").replace('_', ' ') + " \u00b7 " + day(obj(p, "kegiatan"), "tanggal")
+                    + "\nBB " + str(p, "berat_badan") + " kg \u00b7 TB " + str(p, "tinggi_badan") + " cm\nKetuk untuk tindak lanjut",
+                () -> startActivity(new Intent(this, TambahTindakLanjutActivity.class)
+                        .putExtra("id", str(p, "id_pemeriksaan")).putExtra("nama", nama)));
         });
     }
 }

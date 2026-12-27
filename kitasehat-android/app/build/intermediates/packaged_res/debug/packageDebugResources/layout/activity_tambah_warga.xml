@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/KS.Screen">
+
+    <LinearLayout style="@style/KS.Content">
+
+        <TextView
+            style="@style/KS.Title"
+            android:id="@+id/txtJudul"
+            android:text="Tambah warga" />
+
+        <EditText
+            style="@style/KS.Input"
+            android:id="@+id/inNama"
+            android:hint="Nama lengkap"
+            android:inputType="textPersonName" />
+
+        <EditText
+            style="@style/KS.Input"
+            android:id="@+id/inNik"
+            android:hint="NIK 16 digit (opsional)"
+            android:inputType="number"
+            android:maxLength="16" />
+
+        <EditText
+            style="@style/KS.Input"
+            android:id="@+id/inTglLahir"
+            android:hint="Tanggal lahir"
+            android:inputType="none"
+            android:focusable="false" />
+
+        <EditText
+            style="@style/KS.Input"
+            android:id="@+id/inAlamat"
+            android:hint="Alamat (opsional)"
+            android:inputType="text" />
+
+        <RadioGroup
+            android:id="@+id/rgKelamin"
+            style="@style/KS.List">
+
+            <RadioButton
+                android:id="@+id/rbLaki"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Laki-laki" />
+
+            <RadioButton
+                android:id="@+id/rbPerempuan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Perempuan" />
+        </RadioGroup>
+
+        <Button
+            style="@style/KS.Button"
+            android:id="@+id/btnSimpan"
+            android:text="Simpan" />
+
+    </LinearLayout>
+</ScrollView>

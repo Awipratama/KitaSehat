@@ -6,14 +6,16 @@ import android.widget.*;
 import com.google.gson.*;
 
 public class TindakLanjutActivity extends BaseActivity {
+    @Override protected void onCreate(Bundle s) {
+        super.onCreate(s);
+        setContentView(R.layout.activity_tindak_lanjut);
+    }
     @Override protected void onResume() { super.onResume(); load(); }
     private void load() {
-        screen("Daftar tindak lanjut");
-        text("Ketuk untuk menandai selesai.");
-        list("tindak-lanjut?per_page=100", t -> {
-            if (t == null) { text("Tidak ada tindak lanjut."); return; }
+        LinearLayout daftar = findViewById(R.id.daftar);
+        list("tindak-lanjut?per_page=100", daftar, t -> {
             JsonObject p = obj(t, "pemeriksaan");
-            card(str(p == null ? null : obj(p, "warga"), "nama") + "\n" + str(t, "deskripsi") + "\n"
+            card(daftar, str(p == null ? null : obj(p, "warga"), "nama"), str(t, "deskripsi") + "\n"
                     + day(t, "tanggal") + " \u00b7 " + str(t, "status"), () ->
                 new android.app.AlertDialog.Builder(this).setMessage("Tandai selesai?")
                     .setNegativeButton("Batal", null)

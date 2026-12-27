@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/KS.Screen">
+
+    <LinearLayout style="@style/KS.Content">
+
+        <TextView
+            style="@style/KS.Title"
+            android:id="@+id/txtJudul"
+            android:text="Daftar tindak lanjut" />
+
+        <LinearLayout
+            android:id="@+id/daftar"
+            style="@style/KS.List" />
+
+    </LinearLayout>
+</ScrollView>

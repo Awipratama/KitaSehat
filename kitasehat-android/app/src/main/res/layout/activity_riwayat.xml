@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/KS.Screen">
+
+    <LinearLayout style="@style/KS.Content">
+
+        <TextView
+            style="@style/KS.Title"
+            android:id="@+id/txtJudul"
+            android:text="Riwayat pemeriksaan" />
+
+        <HorizontalScrollView style="@style/KS.List">
+
+            <LinearLayout
+                android:id="@+id/chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <Button
+                    style="@style/KS.Chip"
+                    android:tag=""
+                    android:text="Semua" />
+
+                <Button
+                    style="@style/KS.Chip"
+                    android:tag="balita"
+                    android:text="Balita" />
+
+                <Button
+                    style="@style/KS.Chip"
+                    android:tag="remaja"
+                    android:text="Remaja" />
+
+                <Button
+                    style="@style/KS.Chip"
+                    android:tag="ibu_hamil"
+                    android:text="Ibu hamil" />
+
+                <Button
+                    style="@style/KS.Chip"
+                    android:tag="lansia"
+                    android:text="Lansia" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/daftar"
+            style="@style/KS.List" />
+
+    </LinearLayout>
+</ScrollView>

@@ -11518,7 +11518,46 @@
     </style><style name="Theme.KitaSehat.Splash" parent="Theme.Material3.Light.NoActionBar">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowBackground">@color/splash_bg</item>
-    </style></file><file name="network_security_config" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\xml\network_security_config.xml" qualifiers="" type="xml"/></source></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\laragon\www\kitasehat\kitasehat-android\app\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"><source path="C:\laragon\www\kitasehat\kitasehat-android\app\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"/><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"/><mergedItems><configuration qualifiers=""><declare-styleable name="AlertDialog">
+    </style></file><file name="network_security_config" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\xml\network_security_config.xml" qualifiers="" type="xml"/><file name="activity_kegiatan" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_kegiatan.xml" qualifiers="" type="layout"/><file name="activity_pemeriksaan" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_pemeriksaan.xml" qualifiers="" type="layout"/><file name="activity_pengaturan" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_pengaturan.xml" qualifiers="" type="layout"/><file name="activity_riwayat" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_riwayat.xml" qualifiers="" type="layout"/><file name="activity_tambah_kegiatan" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_tambah_kegiatan.xml" qualifiers="" type="layout"/><file name="activity_tambah_tindak_lanjut" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_tambah_tindak_lanjut.xml" qualifiers="" type="layout"/><file name="activity_tambah_warga" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_tambah_warga.xml" qualifiers="" type="layout"/><file name="activity_tindak_lanjut" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_tindak_lanjut.xml" qualifiers="" type="layout"/><file name="activity_warga" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\activity_warga.xml" qualifiers="" type="layout"/><file name="item_card" path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\layout\item_card.xml" qualifiers="" type="layout"/><file path="C:\laragon\www\kitasehat\kitasehat-android\app\src\main\res\values\style.xml" qualifiers=""><style name="KS.Screen">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@color/pk_cream</item>
+    </style><style name="KS.Content">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">20dp</item>
+    </style><style name="KS.Title">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/pk_primary</item>
+    </style><style name="KS.Input">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:background">@drawable/bg_outline_card</item>
+        <item name="android:textColor">@color/pk_text_dark</item>
+        <item name="android:importantForAutofill">no</item>
+    </style><style name="KS.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style><style name="KS.Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style><style name="KS.List">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:orientation">vertical</item>
+    </style></file></source></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\laragon\www\kitasehat\kitasehat-android\app\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"><source path="C:\laragon\www\kitasehat\kitasehat-android\app\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"/><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"/><mergedItems><configuration qualifiers=""><declare-styleable name="AlertDialog">
         <attr name="android:layout"/>
         <attr format="reference" name="buttonPanelSideLayout"/>
         <attr format="reference" name="listLayout"/>
