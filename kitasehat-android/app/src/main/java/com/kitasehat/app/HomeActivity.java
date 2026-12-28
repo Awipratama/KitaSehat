@@ -18,8 +18,7 @@ public class HomeActivity extends BaseActivity {
 
         for (int id : new int[]{R.id.btnNotification, R.id.btnModeOffline, R.id.menuMakanan})
             findViewById(id).setVisibility(android.view.View.INVISIBLE);
-        on(R.id.cardJadwal, TindakLanjutActivity.class, null);
-        findViewById(R.id.cardJadwal).setOnClickListener(null);
+        on(R.id.cardJadwal, JadwalActivity.class, null);
         on(R.id.btnTindakLanjut, TindakLanjutActivity.class, null);
         on(R.id.menuBalita, KegiatanActivity.class, "balita");
         on(R.id.menuRemaja, KegiatanActivity.class, "remaja");

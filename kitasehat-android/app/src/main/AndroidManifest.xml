@@ -25,5 +25,6 @@
         <activity android:name=".PengaturanActivity" android:exported="false" />
         <activity android:name=".TambahKegiatanActivity" android:exported="false"/>
         <activity android:name=".TambahTindakLanjutActivity" android:exported="false"/>
+        <activity android:name=".JadwalActivity" android:exported="false"/>
     </application>
 </manifest>

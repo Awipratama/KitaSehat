@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F8D9DE">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/white" android:elevation="3dp" android:paddingTop="16dp"
+            android:paddingBottom="14dp">
+            <ImageButton android:id="@+id/btnKembali" android:layout_width="48dp"
+                android:layout_height="48dp" android:layout_marginStart="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_back" android:contentDescription="Kembali" />
+            <TextView android:id="@+id/txtJudul" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+                android:text="Jadwal Posyandu"
+                android:textColor="@color/pk_primary" android:textSize="22sp"
+                android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_below="@id/txtJudul" android:layout_centerHorizontal="true"
+                android:text="Posyandu Melati  •  Br. Badung Lukluk" />
+        </RelativeLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+
+            <!-- Banner: ganti src dengan gambarmu -->
+            <ImageView android:layout_width="match_parent" android:layout_height="170dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/banner_jadwal"
+                android:contentDescription="Ilustrasi jadwal" />
+
+            <!-- Kalender -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:background="@drawable/bg_jadwal_card"
+                android:orientation="vertical" android:padding="12dp">
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <TextView android:id="@+id/txtBulan" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:textColor="@color/pk_text_dark" android:textSize="20sp"
+                        android:textStyle="bold" />
+                    <ImageButton android:id="@+id/btnPrev" android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:rotation="180" android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="Bulan sebelumnya" />
+                    <ImageButton android:id="@+id/btnNext" android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:rotation="0" android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="Bulan berikutnya" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Min" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Sen" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Sel" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Rab" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Kam" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Jum" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center" android:textStyle="bold"
+                        android:text="Sab" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/kalender" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Ringkasan -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:background="@drawable/bg_jadwal_card"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Ringkasan Jadwal Bulan Ini"
+                    android:textColor="@color/pk_text_dark" android:textSize="17sp"
+                    android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:id="@+id/sumBayi" android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_jadwal_chip"
+                        android:backgroundTint="#F8D7DC" android:padding="10dp" android:text=""
+                        android:textColor="@color/pk_text_dark" />
+                    <TextView android:id="@+id/sumBumil" android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="0dp"
+                        android:background="@drawable/bg_jadwal_chip"
+                        android:backgroundTint="#CBE5FF" android:padding="10dp" android:text=""
+                        android:textColor="@color/pk_text_dark" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:id="@+id/sumRemaja" android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_jadwal_chip"
+                        android:backgroundTint="#E3D2FF" android:padding="10dp" android:text=""
+                        android:textColor="@color/pk_text_dark" />
+                    <TextView android:id="@+id/sumLansia" android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="0dp"
+                        android:background="@drawable/bg_jadwal_chip"
+                        android:backgroundTint="#F0D5BC" android:padding="10dp" android:text=""
+                        android:textColor="@color/pk_text_dark" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Info tanggal terpilih -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:background="@drawable/bg_jadwal_card"
+                android:gravity="center_vertical" android:padding="24dp">
+                <ImageView android:layout_width="56dp" android:layout_height="56dp"
+                    android:src="@drawable/ic_calendar" android:contentDescription="Kalender" />
+                <TextView android:id="@+id/txtInfo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginStart="20dp"
+                    android:textColor="@color/pk_text_dark" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
