@@ -47,7 +47,7 @@
                         android:layout_width="44dp"
                         android:layout_height="44dp"
                         android:contentDescription="Logo PosKita"
-                        android:src="@drawable/ic_logo_poskita" />
+                        android:src="@drawable/no_bg" />
 
                     <TextView
                         android:id="@+id/txtAppName"
@@ -322,7 +322,7 @@
                                 android:layout_height="match_parent"
                                 android:contentDescription="Pendataan Balita"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_placeholder" />
+                                android:src="@drawable/pendataan_balita" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -370,7 +370,7 @@
                                 android:layout_height="match_parent"
                                 android:contentDescription="Pendataan Remaja"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_placeholder" />
+                                android:src="@drawable/pendataan_remaja" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -418,7 +418,7 @@
                                 android:layout_height="match_parent"
                                 android:contentDescription="Pendataan Ibu Hamil"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_placeholder" />
+                                android:src="@drawable/pendataan_bumil" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -474,7 +474,7 @@
                                 android:layout_height="match_parent"
                                 android:contentDescription="Pendataan Lansia Desa"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_placeholder" />
+                                android:src="@drawable/pendataan_lansia" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -570,7 +570,7 @@
                                 android:layout_height="match_parent"
                                 android:contentDescription="Tambah Data Peserta"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_placeholder" />
+                                android:src="@drawable/tambah_peserta" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -606,7 +606,7 @@
                         android:layout_height="match_parent"
                         android:contentDescription="Banner Posyandu"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/img_placeholder" />
+                        android:src="@drawable/box_illustration" />
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
         </LinearLayout>
